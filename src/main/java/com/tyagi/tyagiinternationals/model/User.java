@@ -4,11 +4,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.ManyToAny;
-
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.List;
 
 @Entity
 @Getter
@@ -22,6 +19,8 @@ public class User {
     private String lastName;
     private String email;
     private String password;
+    private String aadhaar;
+    private String phone;
     @ManyToMany(fetch = FetchType.EAGER,
             cascade = {CascadeType.PERSIST,
                     CascadeType.MERGE, CascadeType.DETACH})

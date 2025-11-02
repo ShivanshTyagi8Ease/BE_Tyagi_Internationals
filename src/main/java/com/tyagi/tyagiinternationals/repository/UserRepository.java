@@ -8,6 +8,8 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByEmail(String email);
+    boolean existsByAadhaar(String aadhaar);
+    boolean existsByPhone(String phone);
 
     void deleteByEmail(String email);
 

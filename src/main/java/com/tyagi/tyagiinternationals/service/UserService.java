@@ -27,7 +27,13 @@ public class UserService implements IUserService {
 @Override
 public User registerUser(User user) {
     if (userRepository.existsByEmail(user.getEmail())){
-        throw new UserAlreadyExistsException(user.getEmail() + " already exists");
+        throw new UserAlreadyExistsException(user.getEmail() + " Email already exists");
+    }
+    if (userRepository.existsByAadhaar(user.getAadhaar())){
+        throw new UserAlreadyExistsException(user.getAadhaar() + " Aadhaar already exists");
+    }
+    if (userRepository.existsByPhone(user.getPhone())){
+        throw new UserAlreadyExistsException(user.getPhone() + " Phone already exists");
     }
     user.setPassword(passwordEncoder.encode(user.getPassword()));
     System.out.println(user.getPassword());
